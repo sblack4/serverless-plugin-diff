@@ -1,0 +1,32 @@
+service: example-serverless-diff
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  stage: dev
+  region: us-east-1
+  environment:
+    STAGE: ${self:provider.stage}
+    SERVICE: ${self:service}
+
+functions:
+  hello:
+    handler: handler.hello
+    events:
+      - http:
+          path: hello
+          method: get
+  goodbye:
+    handler: handler.goodbye
+    events:
+      - http:
+          path: goodbye
+          method: get
+
+plugins:
+  - serverless-plugin-diff-v4
+
+# Example of using variables that the plugin will resolve
+custom:
+  myCustomValue: ${env:MY_CUSTOM_VALUE, 'default-value'}
+  region: ${self:provider.region}
